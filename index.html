@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>হালখাতা – আর্থিক বিবরণী অনুশীলন</title>
+<meta name="claude:search" content="A blank Bangla practice ledger for HSC financial statements with a description column and three money columns. Students pick entries from section-wise dropdowns and get live arithmetic checks, with several ledger themes.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{--desk:#e7ded0;--paper:#fffdf8;--ink:#20242f;--mut:#6b6f7c;--rule:#e3d9c8;--top:#9b1525;--on:#ffdc8a;--acc:#a51c2d;--ok:#14703c;margin:0;background:var(--desk);color:var(--ink);font:15px/1.45 'Noto Sans Bengali',sans-serif;min-height:100%}
+body{--grid:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);--bg:var(--desk)}
+
+html{min-height:100%}body{background:var(--bg) fixed}
+header{position:relative}header::after{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:18px;z-index:3;background:radial-gradient(circle at 9px 9px,#0000 3px,#c9ced8 4px 6px,#0000 7px) 0 0/28px 18px repeat-x}
+nav{padding-top:14px!important}.sheet{background:var(--grid),var(--paper)!important;border:1px solid var(--rule);box-shadow:0 0 0 3px var(--top),0 22px 50px #0005!important}
+.g input{font-size:clamp(13px,3.6vw,16px)!important;font-weight:600;padding:6px 2px}
+.save{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}.save button{background:var(--top);color:var(--on);border:0;border-radius:30px;padding:8px 16px;font-weight:700}
+#shot{position:fixed;inset:0;background:#000d;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px;z-index:9;text-align:center;color:#fff}#shot img{max-width:100%;display:block;margin:10px auto}
+*{box-sizing:border-box}main{max-width:780px;margin:auto;padding:8px}
+header{background:var(--top);color:var(--on);border-radius:18px 18px 0 0;padding:14px}
+h1{font:400 2.1rem/1.3 Galada,cursive;margin:0}
+.th,nav{display:flex;gap:8px}.th button{width:28px;height:28px;border-radius:50%;border:2px solid #fff6;padding:0}.th button.on{border-color:#fff;outline:2px solid var(--on)}
+nav{background:var(--top);padding:0 10px 10px;gap:4px}
+nav button{flex:1;border:1px solid #fff3;border-radius:30px;background:none;color:#fff;padding:6px 2px}nav button.on{background:var(--on);color:#1c1c22;font-weight:700}
+button,input,select{font:inherit;color:var(--ink);cursor:pointer;min-width:0}:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.sheet{background:var(--paper);border-radius:0 0 18px 18px;padding:10px 6px 18px;box-shadow:0 16px 34px #0002}
+.head{text-align:center;margin-bottom:8px}.head input{width:100%;text-align:center;border:0;background:none;font-weight:700;cursor:text}.head b{color:var(--acc);font-size:1.1rem}
+.g{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,clamp(70px,21vw,124px)));border-bottom:1px solid var(--rule)}
+.g>*{border-left:1px solid var(--rule);padding:6px 3px}.g>:first-child{border:0}
+.th2{background:var(--top);color:var(--on);font-weight:700;text-align:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+.g input{width:100%;border-width:0 0 0 1px;border-style:solid;border-color:var(--rule);background:none;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums;cursor:text}
+.g input.bad{background:#e5394626;box-shadow:inset 0 -2px #e53946}.g input.ok{color:var(--ok);font-weight:700}
+h2{font-size:.95rem;color:var(--acc);margin:12px 0 0;padding:2px 4px;border-bottom:2px solid var(--acc)}
+.d{display:flex;align-items:center;gap:2px}.pick{position:relative;flex:1;overflow-wrap:anywhere}.pick select{position:absolute;inset:0;width:100%;opacity:0}.pick:focus-within{outline:2px solid var(--acc)}
+option{color:var(--ink);background:var(--paper)}
+.x{border:0;background:none;color:var(--mut);padding:4px}.add{border:1px dashed var(--acc);background:none;color:var(--acc);border-radius:20px;padding:3px 14px;margin:6px 4px}
+.sub{color:var(--mut)}.res{font-weight:700;border-bottom:4px double var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+#verify{display:block;margin:16px auto 6px;background:var(--top);color:var(--on);border:0;border-radius:8px;padding:6px 18px;font-weight:700;font-size:.9rem}#stamp{text-align:center;font-weight:700;color:var(--mut);margin:4px 0}#stamp.ok{color:var(--ok)}
+#clear{display:block;margin:auto;border:0;background:none;color:var(--mut);text-decoration:underline}
+@media print{.save,nav,.th,.add,.x,#clear{display:none}}
+nav select{width:100%;background:var(--paper);color:var(--ink);border:2px solid var(--on);border-radius:12px;padding:10px 12px;font-weight:700}
+main{max-width:1040px}
+@media(min-width:900px){main{padding:24px}.sheet{padding:20px 32px 28px!important}body{font-size:17px}.g{grid-template-columns:minmax(0,1fr) repeat(3,170px)!important}.g input{font-size:18px!important}}
+@media(max-width:360px){body{font-size:14px}main{padding:4px}.sheet{padding-inline:2px!important}.g{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,72px))!important}.g input{font-size:12px!important;padding-inline:1px}}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}.brand img{width:clamp(54px,17vw,82px);aspect-ratio:1;border-radius:16px;box-shadow:0 4px 14px #0006}.nm{flex:1;min-width:0}
+.brand h1{font:800 clamp(1.7rem,8.5vw,2.8rem)/1.25 'Anek Bangla',sans-serif;font-stretch:115%;margin:0;color:var(--on);white-space:nowrap}.brand sup{font-size:.3em;margin-left:2px}.nm p{margin:0;font-size:clamp(.62rem,2.8vw,.9rem);font-weight:600;opacity:.9;white-space:nowrap}
+#wa{display:flex;flex-direction:column;align-items:center;background:#1f9d55;color:#fff;border:0;border-radius:14px;padding:6px 8px;font-size:.65rem;font-weight:700}
+#info{width:min(92vw,360px);border:0;border-radius:18px;padding:18px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0008}#info::backdrop{background:#000a}#info h3{margin:0 0 10px;text-align:center}
+#info a{display:block;white-space:nowrap;font-size:clamp(.78rem,3.7vw,1rem);padding:10px 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);text-align:center}
+#info a.join{background:#1f9d55;color:#fff;border:0;border-radius:10px;margin-top:14px;font-weight:700}#info form{text-align:center;margin-top:10px}#info form button{background:none;border:0;text-decoration:underline}
+@media print{#wa{display:none}}
+#wa{box-shadow:0 0 0 1px #ffffff55,0 0 12px 2px var(--on),0 0 26px 6px #1f9d5588;margin-right:6px}.nm p sup{font-size:.6em;margin-left:1px}
+#wa{width:48px;height:48px;border-radius:50%;padding:0;justify-content:center;align-items:center;flex:none;background:#25d366;font-size:30px}#wa svg{width:30px;height:30px}#wa:not(:has(svg))::after{content:"💬";font-size:24px}
+.th{flex-wrap:wrap}
+#wa{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;gap:3px;font-size:.65rem;color:var(--on)}
+#wa .c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--on);color:var(--top);font-size:30px;box-shadow:0 0 8px 1px color-mix(in srgb,var(--on) 40%,transparent)}
+#wa::after{content:none!important}#wa .c:not(:has(svg))::after{content:"💬";font-size:22px}
+:root{color-scheme:light}
+.cr{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--rule)}.cr a{flex:1;min-width:0;border:0!important;text-align:left!important}.cp{flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px;background:none;color:var(--acc)}
+.nm p{font-weight:400}.nm p b{font-weight:800}.head .au input{width:auto;margin-right:4px}.au{display:inline-block;font-size:.85rem;color:var(--acc);font-weight:700;padding:4px}.g input::placeholder{color:var(--acc);opacity:1}
+.sheet.two .g{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,clamp(84px,27vw,170px)))!important}.d{flex-wrap:wrap}.aj{flex-basis:100%;text-align:left;border:0;background:none;color:var(--acc);font-size:.75rem;padding:0}.adj .d{padding-left:14px;font-size:.9em}@media print{.aj{display:none}}
+body[data-t=coral]{--top:#FF6B6B;--on:#2b0808;--acc:#b92f2f;--paper:#fffafa;--rule:#f7d9d9;--desk:#f7d9d9;--bg:linear-gradient(150deg,#f7d9d9,#fffafa)}
+body[data-t=orange]{--top:#FF8C00;--on:#2a1600;--acc:#9c5200;--paper:#fffaf3;--rule:#f6e0c3;--desk:#f6e0c3;--bg:linear-gradient(150deg,#f6e0c3,#fffaf3)}
+body[data-t=mint]{--top:#1F8A5F;--on:#ffffff;--acc:#176b4a;--paper:#f6fcf9;--rule:#cfe8dc;--desk:#cfe8dc;--bg:linear-gradient(150deg,#cfe8dc,#f6fcf9)}
+body[data-t=purple]{--top:#7B2FF7;--on:#ffffff;--acc:#621bd6;--paper:#fbf9ff;--rule:#e4d8fb;--desk:#e4d8fb;--bg:linear-gradient(150deg,#e4d8fb,#fbf9ff)}
+body[data-t=blue]{--top:#3672FF;--on:#ffffff;--acc:#1f51cc;--paper:#f8faff;--rule:#d5e1fc;--desk:#d5e1fc;--bg:linear-gradient(150deg,#d5e1fc,#f8faff)}
+body[data-t=pink]{--top:#FF67E7;--on:#35052d;--acc:#a3148c;--paper:#fff9fe;--rule:#f8d6f2;--desk:#f8d6f2;--bg:linear-gradient(150deg,#f8d6f2,#fff9fe)}
+body[data-t=green]{--top:#A6FE5A;--on:#12290a;--acc:#356f0b;--paper:#fbfff7;--rule:#dcefcc;--desk:#dcefcc;--bg:linear-gradient(150deg,#dcefcc,#fbfff7)}
+body[data-t=navy]{--top:#02182B;--on:#dcefff;--acc:#02182B;--paper:#f7fafc;--rule:#d5dfe8;--desk:#d5dfe8;--bg:linear-gradient(150deg,#d5dfe8,#f7fafc)}
+.logo{width:clamp(40px,12vw,56px);height:auto;flex:none;color:var(--on)}#info a.join{background:var(--top);color:var(--on)}
+html body{margin:0}body main{max-width:none;margin:0;padding:0!important;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main header,main .sheet{border-radius:0!important}main .sheet{flex:1;border:0;box-shadow:none!important}
+main .brand{align-items:center;gap:12px}main .nm{display:flex;flex-direction:column;justify-content:center;gap:2px}main .brand h1{line-height:1.1;padding-top:2px}main .nm p{line-height:1.3}main .logo{width:auto;height:clamp(48px,14vw,68px)}
+main .logo{color:#20242f;overflow:visible;margin:0 4px;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 3px 4px #0006)}
+main .brand{gap:8px}main .brand .logo{height:clamp(40px,11.5vw,54px);width:auto;align-self:center;display:block;margin:0 2px}
+main #wa .c{box-shadow:none;margin:4px 6px}
+main header{background-image:linear-gradient(135deg,#ffffff26,#ffffff00 55%)}
+button{transition:transform .15s}button:active{transform:scale(.93)}.g:not(.th2):not(.res):focus-within{background:color-mix(in srgb,var(--top) 9%,transparent)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#del{width:min(88vw,340px);border:0;border-radius:18px;padding:20px;text-align:center;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0008}#del::backdrop{background:#0009}#del h3{margin:0}#del form{display:flex;gap:8px}#del button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--rule);background:none}#del #yes{background:#c62828;color:#fff;border:0;font-weight:700}
+dialog[open]{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.g.new{animation:slide .35s ease-out}@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+.sheet.turn{animation:turn .4s ease-out}@keyframes turn{from{opacity:0;transform:translateY(14px)}}
+.logo,#wa .c{animation:float 4s ease-in-out infinite}#wa .c{animation-delay:-2s}@keyframes float{50%{translate:0 -3px}}
+.th button{transition:transform .2s}.th button.on{transform:scale(1.15)}.add,.save button,#verify{transition:transform .15s,box-shadow .2s}.add:hover,.save button:hover,#verify:hover{box-shadow:0 4px 12px #0003;transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sv{width:min(88vw,340px);border:0;border-radius:18px;padding:20px;text-align:center;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0008}#sv::backdrop{background:#0009}#sv h3{margin:0}#sv form{display:flex;gap:8px}#sv button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--rule);background:none}#sv #go{background:var(--top);color:var(--on);border:0;font-weight:700}
+</style></head><body><main>
+<header><div class="brand"><svg class="logo" viewBox="5 3 43 42" aria-hidden="true"><rect x="7" y="5" width="30" height="38" rx="5" fill="#fffdf6" stroke="currentColor" stroke-width="2.5"/><path d="M14 5v38" stroke="currentColor" stroke-width="2.5"/><path d="M19 15h13M19 22h13M19 29h7" stroke="#8a93a6" stroke-width="2.5" stroke-linecap="round"/><path d="M41 17l5 5-15 15-7 2 2-7z" fill="#ffc83d" stroke="#20242f" stroke-width="2" stroke-linejoin="round"/></svg><div class="nm"><h1>হালখাতা</h1><p>A product of <b>The Rank Hunters<sup>™</sup></b></p></div><button id="wa" aria-label="হোয়াটসঅ্যাপে যোগাযোগ"><span class="c"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span></button></div><div class="th"></div></header><nav></nav><div class="sheet"></div></main><dialog id="sv" aria-labelledby="sh"><h3 id="sh">🖼️ ছবি সেভ করবে?</h3><p id="sp"></p><form method="dialog"><button>না, থাক</button><button type="button" id="go">হ্যাঁ, সেভ করো</button></form></dialog><dialog id="del" aria-labelledby="dh"><h3 id="dh">🗑️ পাতা মুছে ফেলবে?</h3><p>এই বিবরণীর সব লাইন ও টাকার অঙ্ক মুছে যাবে। আর ফেরত আনা যাবে না।</p><form method="dialog"><button>না, থাক</button><button type="button" id="yes">হ্যাঁ, মুছে ফেলো</button></form></dialog><dialog id="info" aria-label="অ্যাডমিনের যোগাযোগ"><h3>যোগাযোগ</h3><div class="cr"><a href="tel:+8801912712478">📞 01912712478</a><button class="cp" data-copy="01912712478" aria-label="ফোন নম্বর কপি করো"></button></div><div class="cr"><a href="mailto:mostafakamran2008@gmail.com">✉️ mostafakamran2008@gmail.com</a><button class="cp" data-copy="mostafakamran2008@gmail.com" aria-label="ইমেল কপি করো"></button></div><a class="join" href="https://chat.whatsapp.com/JHUW1XeFBjV7qMDmEFU8AG?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">হোয়াটসঅ্যাপ গ্রুপে জয়েন করো</a><form method="dialog"><button>বন্ধ করো</button></form></dialog>
+<script>
+// [title, subtotal label, sign, entries]; an entry ending in - is deducted
+const SEC={
+IS:['বিক্রয়','নিট বিক্রয়',1,'বিক্রয়,বিক্রয় ফেরত-,বিক্রয় বাট্টা-'],
+IP:['বিক্রীত পণ্যের ব্যয়','বিক্রীত পণ্যের ব্যয়',-1,'বিক্রীত পণ্যের ব্যয়,প্রারম্ভিক মজুদ পণ্য,ক্রয়,ক্রয় ফেরত-,ক্রয় বাট্টা-,আন্তঃপরিবহন,মজুরি,আমদানি শুল্ক,ডক চার্জ,জাহাজ ভাড়া,কারখানার বিদ্যুৎ,কারখানা ভাড়া,সমাপনী মজুদ পণ্য-'],
+OX:['পরিচালন ব্যয়','মোট পরিচালন ব্যয়',-1,'বেতন,অফিস ভাড়া,বিদ্যুৎ বিল,টেলিফোন বিল,মনিহারি খরচ,ডাক ও তার,বিমা খরচ,মেরামত খরচ,অবচয় – যন্ত্রপাতি,অবচয় – আসবাবপত্র,অবচয় – দালানকোঠা,নিরীক্ষা ফি,আইন খরচ,বিবিধ খরচ,বিজ্ঞাপন খরচ,বহিঃপরিবহন,বিক্রয় কর্মীর বেতন,বিক্রয় কমিশন,প্যাকিং খরচ,অনাদায়ী পাওনা খরচ'],
+OI:['অন্যান্য আয়','মোট অন্যান্য আয়',1,'কমিশন আয়,ভাড়া আয়,বাট্টা প্রাপ্তি,বিনিয়োগের সুদ আয়,ব্যাংক জমার সুদ,লভ্যাংশ আয়,শিক্ষানবিশ সেলামি'],
+OE:['অন্যান্য ব্যয়','মোট অন্যান্য ব্যয়',-1,'ঋণের সুদ,ব্যাংক চার্জ,সম্পদ বিক্রয়জনিত ক্ষতি'],
+EC:['প্রারম্ভিক মূলধন','মোট',1,'মূলধন'],
+EA:['যোগ','মোট',1,'অতিরিক্ত মূলধন,নিট লাভ'],
+EL:['বাদ','মোট বাদ',-1,'নগদ উত্তোলন,পণ্য উত্তোলন,আয়কর,জীবন বিমা প্রিমিয়াম,নিট ক্ষতি'],
+CA:['চলতি সম্পদ','মোট চলতি সম্পদ',1,'নগদ,ব্যাংক জমা,দেনাদার,অনাদায়ী পাওনা সঞ্চিতি-,প্রাপ্য নোট,সমাপনী মজুদ পণ্য,অব্যবহৃত মনিহারি,অগ্রিম খরচ,প্রাপ্য আয়'],
+IV:['দীর্ঘমেয়াদি বিনিয়োগ','মোট বিনিয়োগ',1,'বিনিয়োগ'],
+FA:['স্থায়ী সম্পদ','মোট স্থায়ী সম্পদ',1,'ভূমি,দালানকোঠা,পুঞ্জীভূত অবচয় – দালানকোঠা-,যন্ত্রপাতি,পুঞ্জীভূত অবচয় – যন্ত্রপাতি-,আসবাবপত্র,পুঞ্জীভূত অবচয় – আসবাবপত্র-,অফিস সরঞ্জাম,মোটর গাড়ি,সুনাম,পেটেন্ট,ট্রেডমার্ক,কপিরাইট'],
+DF:['বিলম্বিত সম্পদ','মোট বিলম্বিত সম্পদ',1,'বিলম্বিত বিজ্ঞাপন,প্রাথমিক খরচ,শেয়ার অবহার,ঋণপত্র অবহার'],
+CL:['চলতি দায়','মোট চলতি দায়',1,'পাওনাদার,প্রদেয় নোট,বকেয়া খরচ,অনুপার্জিত আয়,ব্যাংক জমাতিরিক্ত'],
+LL:['দীর্ঘমেয়াদি দায়','মোট দীর্ঘমেয়াদি দায়',1,'ব্যাংক ঋণ,বন্ধকী ঋণ,ঋণপত্র'],
+OQ:['মালিকানাস্বত্ব','মোট',1,'সমাপনী মালিকানাস্বত্ব']};
+const ST=[['বিশদ আয় বিবরণী','আয়','IS IP OX OI OE',{IP:['gp','মোট মুনাফা'],OX:['op','পরিচালন মুনাফা'],OE:['net','নিট মুনাফা / (ক্ষতি)']}],
+['মালিকানাস্বত্ব বিবরণী','মালিকানাস্বত্ব','EC EA EL',{EL:['ce','সমাপনী মালিকানাস্বত্ব']}],
+['আর্থিক অবস্থার বিবরণী','আর্থিক অবস্থা','CA IV FA DF CL LL OQ',{DF:['ta','মোট সম্পদ'],OQ:['tl','মোট দায় ও মালিকানাস্বত্ব']}]];
+const TH=[['coral','#FF6B6B','কোরাল'],['orange','#FF8C00','কমলা'],['mint','#1F8A5F','মিন্ট'],['purple','#7B2FF7','বেগুনি'],['blue','#3672FF','নীল'],['pink','#FF67E7','গোলাপি'],['green','#A6FE5A','সবুজ'],['navy','#02182B','গাঢ় নীল']];
+const $=s=>document.querySelector(s);
+let S={k:0,t:'coral',h:{},rows:[[],[],[]],c:{},auto:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('halkhata2'))||{})}catch(e){}
+if(!TH.some(x=>x[0]==S.t))S.t='coral';
+S.auto=true;
+S.rows[1].forEach(r=>{if(r.v[2]){r.v[1]||=r.v[2];r.v[2]=''}});
+const MOVED={ID:'IP',AD:'OX',SE:'OX',IN:'FA'};S.rows.flat().forEach(r=>r.s=MOVED[r.s]||r.s);
+const save=()=>{try{localStorage.setItem('halkhata2',JSON.stringify(S))}catch(e){}};
+const num=v=>{const t=String(v??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s৳]/g,'').replace(/^\((.*)\)$/,'-$1').replace('−','-');return t?Number(t):NaN};
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const list=s=>SEC[s][3].split(',').map(x=>x.endsWith('-')?[x.slice(0,-1),-1]:[x,1]);
+const amount=r=>num(r.v.find(x=>x!==''));
+const ADJ={'বকেয়া':1,'প্রাপ্য':1,'অগ্রিম':-1,'অনুপার্জিত':-1,'অবচয়':-1,'অনাদায়ী পাওনা':-1,'নতুন সঞ্চিতি':-1,'অন্যান্য যোগ':1,'অন্যান্য বাদ':-1};
+const parent=(k,r)=>S.rows[k].slice(0,S.rows[k].indexOf(r)).reverse().find(p=>!p.x);
+const adjName=(k,r)=>!r.a?'':(ADJ[r.a]>0?'যোগ: ':'বাদ: ')+r.a.replace('অন্যান্য যোগ','অন্যান্য সমন্বয়').replace('অন্যান্য বাদ','অন্যান্য সমন্বয়')+(['বকেয়া','প্রাপ্য','অগ্রিম','অনুপার্জিত'].includes(r.a)?' '+(parent(k,r)?.a||''):'');
+const factor=(k,r)=>{const p=r.x?parent(k,r):r,own=list(r.s).find(e=>e[0]==p?.a)?.[1]||1;return r.x?own*(ADJ[r.a]||1):own};
+// signed lines of one statement, in section order
+const lines=k=>ST[k][2].split(' ').flatMap(s=>S.rows[k].filter(r=>r.s==s&&r.a).map(r=>({s,n:SEC[s][2]*factor(k,r)*(amount(r)||0)})));
+const add=(k,ids)=>lines(k).filter(l=>ids.includes(l.s)).reduce((t,l)=>t+l.n,0);
+const results=()=>({gp:add(0,'IS IP'),op:add(0,'IS IP OX'),net:add(0,ST[0][2]),ce:add(1,ST[1][2]),ta:add(2,'CA FA IV DF'),tl:add(2,'CL LL OQ')});
+const cols=k=>k==1?2:3;
+const cells=(key,v=[])=>[0,1,2].slice(0,cols(S.k)).map(i=>`<input id="${key}_${i}" data-c="${key}" data-i="${i}" value="${esc(v[i])}" inputmode="decimal" aria-label="টাকার ঘর ${i+1}">`).join('');
+function adjRow(r,j){return`<div class="g adj"><div class="d"><span class="pick">${r.a?adjName(S.k,r):'<u>সমন্বয় বাছো ▾</u>'}<select data-j="${j}" aria-label="সমন্বয়"><option value="">সমন্বয় বাছো</option>${Object.keys(ADJ).map(a=>`<option value="${a}"${a==r.a?' selected':''}>${ADJ[a]>0?'যোগ':'বাদ'}: ${a}</option>`).join('')}</select></span><button class="x" data-del="${j}" aria-label="সমন্বয় মুছো">✕</button></div>${cells('r'+j,r.v)}</div>`}
+function row(r,j){if(r.x)return adjRow(r,j);const e=list(r.s),f=e.find(x=>x[0]==r.a),used=S.rows[S.k].map(x=>x.a);
+return`<div class="g"><div class="d"><span class="pick">${r.a?(f?.[1]<0?'বাদ: ':'')+r.a:'<u>হিসাব বাছো ▾</u>'}<select data-j="${j}" aria-label="হিসাব"><option value="">হিসাব বাছো</option>${e.map(x=>`<option${x[0]==r.a?' selected':used.includes(x[0])?' disabled':''}>${x[0]}</option>`).join('')}</select></span><button class="x" data-del="${j}" aria-label="লাইন মুছো">✕</button>${r.a?`<button class="aj" data-adj="${j}">${r.s=='FA'?'＋ অবচয় বাদ':'＋ সমন্বয়'}</button>`:''}</div>${cells('r'+j,r.v)}</div>`}
+function draw(){const k=S.k,x=ST[k];$('.sheet').classList.toggle('two',k==1);document.body.dataset.t=S.t;
+$('.th').innerHTML=TH.map(([id,c,n])=>`<button data-t="${id}" class="${id==S.t?'on':''}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('');
+$('nav').innerHTML=`<select data-nav="1" aria-label="বিবরণী বাছাই করো">${ST.map((s,i)=>`<option value="${i}"${i==k?' selected':''}>${s[0]}</option>`).join('')}</select>`;
+$('.sheet').innerHTML=`<div class="head"><input data-h="biz" value="${esc(S.h.biz)}" placeholder="প্রতিষ্ঠানের নাম"><b>${x[0]}</b><input data-h="d${k}" value="${esc(S.h['d'+k])}" placeholder="তারিখ / সময়কাল"></div><div class="g th2"><span>বিবরণ</span>${'<span>টাকা</span>'.repeat(cols(k))}</div>`+x[2].split(' ').map(s=>`<h2>${SEC[s][0]}</h2>${S.rows[k].map((r,j)=>r.s==s?row(r,j):'').join('')}<button class="add" data-add="${s}">＋ লাইন</button><div class="g sub"><div>${SEC[s][1]}</div>${cells(s,S.c[s])}</div>${x[3][s]?`<div class="g res"><div id="l${x[3][s][0]}">${x[3][s][1]}</div>${cells(x[3][s][0],S.c[x[3][s][0]])}</div>`:''}`).join('')+`<button id="verify">যাচাই করো</button><div id="stamp" role="status" hidden></div><div class="save"><button data-save="1">ছবি হিসেবে সেভ করো</button>${k==2?'<button data-save="3">তিনটি একসাথে সেভ করো</button>':''}</div><button id="clear">এই পাতা মুছে ফেলো</button>`;check()}
+// value to show in a total row: what the student typed, else the calculated one
+function shown(k,key,i){const typed=S.c[key]||[];if(typed.some(Boolean)||!S.auto)return typed;
+const res=Object.values(ST[k][3]).some(f=>f[0]==key),has=S.rows[k].some(r=>(res||r.s==key)&&r.a&&r.v.some(Boolean));
+if(!has)return[];const out=['','',''];const n=res?results()[key]:Math.abs(add(k,[key])),t=Math.abs(n).toLocaleString('bn-BD');out[i]=n<0||key=='EL'?'('+t+')':t;return out}
+// profit labels turn into loss labels when the result is negative
+const label=([id,n])=>{const w={gp:'মোট',op:'পরিচালন',net:'নিট'}[id];return w?w+(results()[id]<0?' ক্ষতি':' মুনাফা'):n};
+function fill(){Object.values(ST[S.k][3]).forEach(f=>{const el=document.getElementById('l'+f[0]);if(el)el.textContent=label(f)});
+const x=ST[S.k],put=(key,i)=>{const typed=(S.c[key]||[]).some(Boolean),v=shown(S.k,key,i);[0,1,2].slice(0,cols(S.k)).forEach(j=>document.getElementById(key+'_'+j).placeholder=typed?'':v[j]||'')};
+x[2].split(' ').forEach(s=>put(s,1));Object.values(x[3]).forEach(f=>put(f[0],cols(S.k)-1))}
+// deducted amounts are stored plain and shown in brackets
+const less=(k,r)=>!!r.a&&(r.s=='EL'||factor(k,r)<0);
+const disp=(k,r)=>{const f=r.v.findIndex(v=>v!=='');return r.v.map((v,i)=>i==f&&less(k,r)?'('+v+')':v)};
+function brackets(){S.rows[S.k].forEach((r,j)=>disp(S.k,r).forEach((v,i)=>{const el=document.getElementById('r'+j+'_'+i);if(!el||el.value==v)return;
+const on=document.activeElement==el,p=el.selectionStart,shift=(v[0]=='(')-(el.value[0]=='(');el.value=v;
+if(on){const q=Math.max(0,Math.min(p+shift,v.length-(v.endsWith(')')?1:0)));el.setSelectionRange(q,q)}}))}
+function check(){fill();brackets();const k=S.k,x=ST[k],T=results(),L=lines(k),runs=new Set([0]);
+L.forEach((_,i)=>{let t=0;for(let j=i;j<L.length;j++){t+=L[j].n;runs.add(Math.abs(t))}});
+let bad=0,msg='';
+const paint=(key,i,state)=>{const el=document.getElementById(key+'_'+i);if(!el)return;el.className=state;if(state=='bad')bad++};
+S.rows[k].forEach((r,j)=>{const first=r.v.findIndex(v=>v!=='');r.v.forEach((v,i)=>{let st='';if(v!==''){const n=num(v);
+if(i==first){if(!(n>=0))st='bad';else{const want=r.a=='নিট লাভ'?T.net:r.a=='নিট ক্ষতি'?-T.net:r.a=='সমাপনী মালিকানাস্বত্ব'?T.ce:null,has=S.rows[r.a.startsWith('সমাপনী')?1:0].length;if(want!==null&&has&&n!==want){st='bad';msg='আগের বিবরণীর ফলের সাথে মিলছে না'}}}
+else st=runs.has(Math.abs(n))?'ok':'bad'}paint('r'+j,i,st)})});
+x[2].split(' ').forEach(s=>(S.c[s]||['','','']).forEach((v,i)=>paint(s,i,v===''?'':runs.has(Math.abs(num(v)))?'ok':'bad')));
+const fin=Object.values(x[3]);let got=0;
+fin.forEach(([id])=>{const v=S.c[id]||['','',''];v.forEach((a,i)=>paint(id,i,a===''?'':num(a)===T[id]?'ok':'bad'));if(v.some(a=>a!=='')||S.auto&&L.length)got++});
+const full=L.length&&S.rows[k].every(r=>r.a&&r.v.some(v=>v!=='')),unbal=k==2&&got==2&&T.ta!==T.tl,done=full&&got==fin.length&&!bad&&!unbal,st=$('#stamp');
+st.className=done?'ok':'';st.textContent=done?'✓ হিসাব মিলেছে':bad?(msg||`লাল চিহ্নিত ${bad.toLocaleString('bn-BD')}টি ঘর ঠিক করো`):unbal?'দুই পাশ সমান হয়নি':'আগে সব লাইন ও ফলাফল লেখো'}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+if(d.auto){S.auto=t.checked;save();draw();return}
+if(d.nav){S.k=+t.value;save();draw();const p=$('.sheet');p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn');return}
+if(d.c){if(d.c[0]=='r'&&/[()]/.test(t.value)){const p=t.selectionStart,n=(t.value.slice(0,p).match(/[()]/g)||[]).length;t.value=t.value.replace(/[()]/g,'');t.setSelectionRange(p-n,p-n)}comma(t);const c=d.c[0]=='r'&&d.c[1]<='9'?S.rows[S.k][d.c.slice(1)].v:(S.c[d.c]||=['','','']);c[d.i]=t.value;save();check()}
+else if(d.h){S.h[d.h]=t.value;save()}
+else if(d.j){S.rows[S.k][d.j].a=t.value;save();draw()}});
+// live lakh-style grouping (১৭,০১,০০০), keeping the cursor in place
+function comma(t){const raw=t.value;if(!/^[\s(\-−]*[0-9০-৯,]*(\.[0-9০-৯]*)?\)?$/.test(raw))return;
+const before=raw.slice(0,t.selectionStart).replace(/[,\s]/g,'').length;
+const en=raw.replace(/[,\s]/g,'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const out=en.replace(/\d+/,m=>m.replace(/\B(?=(\d\d)*\d{3}(?!\d))/g,',')).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+if(out==raw)return;t.value=out;let p=0,n=0;while(p<out.length&&n<before){if(out[p]!=',')n++;p++}t.setSelectionRange(p,p)}
+let D=null;window.claude?.use?.('downloads').then(x=>D=x);
+function sheetImg(k){const x=ST[k],items=[];
+x[2].split(' ').forEach(s=>{const rs=S.rows[k].filter(r=>r.s==s&&r.a),sv=shown(k,s,1),has=sv.some(Boolean),res=x[3][s];
+if(rs.length||has){items.push(['h',SEC[s][0]]);rs.forEach(r=>items.push(['r',r.x?adjName(k,r):(factor(k,r)<0?'বাদ: ':'')+r.a,disp(k,r)]));if(has)items.push(['r',SEC[s][1],sv])}
+const rv=res?shown(k,res[0],cols(k)-1):[];if(rv.some(Boolean))items.push(['t',label(res),rv])});
+const c=document.createElement('canvas'),W=1000,H=250+items.length*48;c.width=W;c.height=H;const g=c.getContext('2d'),css=getComputedStyle(document.body),col=n=>css.getPropertyValue(n).trim();
+const box=(color,a,b,w,h)=>{g.fillStyle=color;g.fillRect(a,b,w,h)};
+const text=(t,a,b,color,size=23,align='left',w=400,bold=600)=>{g.fillStyle=color;g.font=`${bold} ${size}px "Noto Sans Bengali",sans-serif`;g.textAlign=align;g.fillText(t,a,b,w)};
+box(col('--paper'),0,0,W,H);box(col('--top'),0,0,W,140);
+text(S.h.biz||'',500,45,col('--on'),30,'center',940,700);text(x[0],500,88,col('--on'),28,'center');text(S.h['d'+k]||'',500,123,col('--on'),21,'center',940);
+text('বিবরণ',30,180,col('--acc'));[0,1,2].slice(3-cols(k)).forEach(i=>text('টাকা',555+i*170,180,col('--acc'),23,'center'));box(col('--acc'),20,194,960,3);
+items.forEach(([t,label,v],i)=>{const y=196+i*48;if(t=='t')box(col('--rule'),20,y,960,47);box(col('--rule'),20,y+47,960,1);
+text(label,30,y+32,t=='h'?col('--acc'):col('--ink'),23,'left',415,t=='r'?400:700);
+(v||[]).slice(0,cols(k)).forEach((a,j)=>{if(a)text(a,630+(j+3-cols(k))*170,y+32,col('--ink'),23,'right',150)})});
+[470,640,810].slice(3-cols(k)).forEach(a=>box(col('--rule'),a,150,1,H-180));return c}
+async function exportImg(ks){await document.fonts.load('600 23px "Noto Sans Bengali"','অ০');
+const parts=ks.map(sheetImg),c=document.createElement('canvas');const M=60;c.width=parts.length*1000+(parts.length-1)*30+2*M;c.height=Math.max(...parts.map(p=>p.height))+2*M;
+const g=c.getContext('2d');g.fillStyle=getComputedStyle(document.body).getPropertyValue('--paper').trim();g.fillRect(0,0,c.width,c.height);parts.forEach((p,i)=>g.drawImage(p,M+i*1030,M));
+const name=ks.length>1?'halkhata-all.png':`halkhata-${ks[0]+1}.png`;
+if(!window.claude){const l=document.createElement('a');l.href=c.toDataURL('image/png');l.download=name;document.body.append(l);l.click();l.remove();return}
+try{if(!D)throw 0;const blob=await new Promise(r=>c.toBlob(r,'image/png'));await D.save({filename:name,data:blob})}
+catch(e){const o=document.createElement('div');o.id='shot';o.innerHTML='<p>ছবিটি চেপে ধরে সেভ করো</p><button>বন্ধ করো</button><img alt="বিবরণীর ছবি">';o.querySelector('img').src=c.toDataURL();o.querySelector('button').onclick=ev=>{ev.stopPropagation();o.remove()};document.body.append(o)}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id=='verify'){$('#stamp').hidden=false;check();return}
+if(d.save){const sv=$('#sv');sv.dataset.n=d.save;$('#sp').textContent=d.save=='3'?'তিনটি বিবরণী পাশাপাশি একটি ছবিতে সেভ হবে।':ST[S.k][0]+' ছবি হিসেবে সেভ হবে।';sv.showModal();return}
+if(b.id=='go'){const sv=$('#sv');sv.close();exportImg(sv.dataset.n=='3'?[0,1,2]:[S.k]);return}
+if(d.t)S.t=d.t;else if(d.k)S.k=+d.k;else if(d.add)S.rows[S.k].push({s:d.add,a:'',v:['','','']});else if(d.del){const R=S.rows[S.k],i=+d.del;let n=1;if(!R[i].x)while(R[i+n]?.x)n++;R.splice(i,n)}
+else if(d.adj){const R=S.rows[S.k];let i=+d.adj+1;while(R[i]?.x)i++;R.splice(i,0,{s:R[+d.adj].s,x:1,a:R[+d.adj].s=='FA'?'অবচয়':'',v:['','','']})}
+else if(b.id=='clear'){$('#del').showModal();return}
+else if(b.id=='yes'){$('#del').close();S.rows[S.k]=[];ST[S.k][2].split(' ').forEach(s=>delete S.c[s]);Object.values(ST[S.k][3]).forEach(f=>delete S.c[f[0]])}
+save();draw();
+if(d.add||d.adj){const n=d.add?S.rows[S.k].length-1:S.rows[S.k].findIndex((r,i)=>i>+d.adj&&r.x&&!r.a);document.getElementById('r'+n+'_0')?.closest('.g').classList.add('new')}});
+draw();
+$('#wa').addEventListener('click',()=>$('#info').showModal());
+const ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>';
+document.querySelectorAll('.cp').forEach(b=>{b.innerHTML=ICON;b.addEventListener('click',async()=>{let ok=true;
+try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){const t=document.createElement('textarea');t.value=b.dataset.copy;$('#info').append(t);t.select();ok=document.execCommand('copy');t.remove()}
+b.textContent=ok?'✓':'✕';setTimeout(()=>b.innerHTML=ICON,1500)})});
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script></body></html>
